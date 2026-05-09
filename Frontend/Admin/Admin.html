@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Oaxaca - Staff Panel</title>
+    <link rel="stylesheet" href="../Login-and-Registration/styles.css" />
+    <style>
+      .container {
+        min-width: 700px;
+      }
+
+      .staff-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(4, auto);
+        gap: 18px;
+        padding: 32px 0;
+        width: 100%;
+      }
+
+      .staff-panel .main-btn {
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="staff-header">
+        <img
+          src="../Login-and-Registration/Assets/Oaxaca logo.png"
+          class="logo staff-logo"
+        />
+        <h1 class="staff-title">Manager Panel</h1>
+        <button
+          class="logout-btn"
+          onclick="
+            sessionStorage.removeItem('fromManager');
+            location.href = '../Login-and-Registration/index.html';
+          "
+        >
+          Log Out
+        </button>
+      </div>
+
+      <div class="staff-panel">
+        <!-- Left column -->
+        <button
+          class="main-btn"
+          data-href="../Customer/index.html?from=manager"
+        >
+          Customer
+        </button>
+        <!-- Right column -->
+        <button
+          class="main-btn"
+          data-href="../Manager/Tables.html?from=manager"
+        >
+          Tables
+        </button>
+
+        <!-- Left column -->
+        <button
+          class="main-btn"
+          data-href="../Waiter/index/index.html?from=manager"
+        >
+          Waiter
+        </button>
+        <!-- Right column -->
+        <button class="main-btn" data-href="../Manager/Employees.html">
+          Employees
+        </button>
+
+        <!-- Left column -->
+        <button
+          class="main-btn"
+          data-href="../Kitchen/kitchen.html?from=manager"
+        >
+          Kitchen
+        </button>
+        <!-- Right column -->
+        <button class="main-btn" data-href="../Manager/Orders.html">
+          Orders
+        </button>
+
+        <!-- Left column -->
+        <button
+          class="main-btn"
+          data-href="../Manager/manager.html?from=manager"
+        >
+          Manager
+        </button>
+        <!-- Right column -->
+        <button class="main-btn" data-href="../Manager/Menu.html">Menu</button>
+      </div>
+    </div>
+
+    <script>
+      document.querySelectorAll(".main-btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          const href = this.getAttribute("data-href");
+          if (!href) return;
+          if (e.ctrlKey || e.metaKey) {
+            window.open(href, "_blank");
+          } else {
+            location.href = href;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Order Status</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .secondary-button {
+        background: #f2f2e8;
+        color: #333;
+        border: 1px solid #cfcfc2;
+      }
+
+      .secondary-button:hover {
+        opacity: 0.92;
+      }
+
+      .customer-toast {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        min-width: 260px;
+        max-width: 380px;
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        z-index: 9000;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        transform: translateX(120%);
+        opacity: 0;
+        transition:
+          transform 0.25s ease,
+          opacity 0.25s ease;
+      }
+
+      .customer-toast.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .customer-toast.success {
+        background: #eef8e8;
+        color: #46601a;
+        border: 2px solid #5c7a23;
+      }
+
+      .customer-toast.error {
+        background: #fdecec;
+        color: #9f1d1d;
+        border: 2px solid #dc2626;
+      }
+
+      .customer-toast.info {
+        background: #eaf2ff;
+        color: #1d4ed8;
+        border: 2px solid #2563eb;
+      }
+
+      @media (max-width: 640px) {
+        .customer-toast {
+          right: 12px;
+          left: 12px;
+          min-width: 0;
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="left">
+        <p id="table-id">TABLE ID --</p>
+      </div>
+      <h1 class="logo">oaxaca</h1>
+      <div class="right"></div>
+    </header>
+
+    <main class="status-page">
+      <h2 class="status-title">Your order</h2>
+
+      <section class="status-box">
+        <p id="order-id" class="status-order-id">Order #--</p>
+        <p id="status-loading" class="status-loading">Loading...</p>
+        <p id="status-message" class="status-message"></p>
+        <p id="status-time-placed" class="status-time"></p>
+        <p id="status-time-delivered" class="status-time"></p>
+      </section>
+
+      <section class="status-box">
+        <h3 class="status-box-title">Progress</h3>
+        <div class="statuses">
+          <div class="status" id="status-received">Order Received</div>
+          <div class="status" id="status-confirmed">Confirmed</div>
+          <div class="status" id="status-preparing">Preparing</div>
+          <div class="status" id="status-ready">Ready</div>
+          <div class="status" id="status-completed">Completed</div>
+        </div>
+      </section>
+
+      <section class="status-box">
+        <h3 class="status-box-title">Items</h3>
+        <div id="order-items"></div>
+      </section>
+
+      <div class="buttons">
+        <button id="help-button" class="main-button secondary-button">
+          Ask Waiter for Help
+        </button>
+        <button id="back-button" class="main-button">Back to menu</button>
+      </div>
+    </main>
+
+    <script src="order-status.js"></script>
+  </body>
+</html>

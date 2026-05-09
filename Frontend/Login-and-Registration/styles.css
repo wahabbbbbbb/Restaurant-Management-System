@@ -1,0 +1,313 @@
+@import url("https://fonts.cdnfonts.com/css/algerian");
+
+:root {
+  --bg: rgb(247, 247, 235);
+  --panel: rgb(241, 241, 226);
+  --border: darkgrey;
+  --text: black;
+  --accent: darkolivegreen;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: monospace;
+  background-image: url("Assets/Mexican\ Background\ Wallpaper.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text);
+}
+
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-color: var(--bg);
+  border-radius: 16px;
+  outline: 4px solid var(--accent);
+
+  padding: 36px 64px 48px;
+  gap: 28px;
+
+  min-width: 560px;
+  width: auto;
+}
+
+.title-link {
+  text-decoration: none;
+}
+
+.title-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.logo {
+  height: 80px;
+  object-fit: contain;
+}
+
+.title {
+  font-size: 4.5rem;
+  font-weight: 700;
+  font-family: "Algerian", serif;
+  color: var(--accent);
+  -webkit-text-stroke: 2px rgba(85, 107, 47, 0.35);
+  line-height: 1;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+.main-btn {
+  width: 300px;
+  height: 68px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: monospace;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+
+  background-color: var(--panel);
+  color: var(--accent);
+
+  box-shadow: -6px 6px 0 rgba(85, 107, 47, 0.25);
+  transition: 0.15s ease;
+}
+
+.main-btn:hover {
+  background: rgba(85, 107, 47, 0.08);
+}
+
+.main-btn:active {
+  transform: translate(-3px, 3px);
+  box-shadow: -3px 3px 0 rgba(85, 107, 47, 0.25);
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 360px;
+}
+
+.form-row label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  width: 130px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.input-field {
+  flex: 1;
+  height: 50px;
+  font-size: 1.1rem;
+  font-family: monospace;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.15s ease;
+  min-width: 0;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+}
+
+.login-btn {
+  width: 230px;
+  height: 58px;
+  margin-top: 6px;
+}
+
+.back-btn {
+  width: 160px;
+  height: 50px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-family: monospace;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+
+  background: var(--accent);
+  color: var(--bg);
+
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
+  transition: 0.15s ease;
+}
+
+.back-btn:hover {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.back-btn:active {
+  transform: translateY(5px);
+  box-shadow: none;
+}
+
+.staff-header {
+  width: calc(100% + 128px);
+  margin: -36px -64px 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 140px;
+  border-bottom: 2px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  white-space: nowrap;
+}
+
+.staff-logo {
+  position: absolute;
+  left: 20px;
+  height: 80px;
+}
+
+.staff-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  -webkit-text-stroke: 2px rgba(85, 107, 47, 0.3);
+}
+
+.staff-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 32px 0;
+}
+
+.logout-btn {
+  position: absolute;
+  right: 8px;
+  width: 90px;
+  height: 40px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: monospace;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+
+  background-color: var(--panel);
+  color: var(--accent);
+
+  box-shadow: -4px 4px 0 rgba(85, 107, 47, 0.22);
+  transition: 0.15s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(85, 107, 47, 0.08);
+}
+
+.logout-btn:active {
+  transform: translate(-2px, 2px);
+  box-shadow: -2px 2px 0 rgba(85, 107, 47, 0.22);
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: monospace;
+  text-align: center;
+  z-index: 1000;
+  max-width: 260px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--border);
+  transition: opacity 0.3s ease;
+}
+
+.notification.hidden {
+  display: none;
+}
+
+.notification.success {
+  background-color: rgba(85, 107, 47, 0.12);
+  color: darkolivegreen;
+  border-color: rgba(85, 107, 47, 0.35);
+}
+
+.notification.error {
+  background-color: rgba(180, 60, 60, 0.1);
+  color: #8b0000;
+  border-color: rgba(180, 60, 60, 0.3);
+}
+
+.password-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.password-wrapper .input-field {
+  flex: 1;
+  width: 100%;
+  padding-right: 44px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--border);
+  transition: color 0.15s ease;
+}
+
+.eye-btn:hover {
+  color: var(--accent);
+}
+
+.eye-btn svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}

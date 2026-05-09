@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Update Menu</title>
+    <link rel="stylesheet" href="../waiter-base.css" />
+    <link rel="stylesheet" href="./update-menu.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="../index/index.html">
+        <img
+          src="/Frontend/Waiter/assets/Oaxaca logo.png"
+          class="logo clickable-logo"
+        />
+      </a>
+      <h1>Update Menu</h1>
+    </header>
+
+    <main class="main">
+      <div class="menu-card">
+        <h2>Editable Menu Items</h2>
+
+        <div class="search-bar">
+          <img
+            src="/Frontend/Waiter/assets/Search Icon.webp"
+            class="search-icon"
+          />
+          <input type="text" id="menuSearch" placeholder="Search items..." />
+        </div>
+
+        <div class="menu-items-scroll" id="menu-items-container"></div>
+
+        <button class="save-btn" id="saveChangesBtn">Save Changes</button>
+      </div>
+    </main>
+
+    <a href="../index/index.html" class="back-btn">← Back</a>
+
+    <script src="./update-menu.js"></script>
+  </body>
+</html>

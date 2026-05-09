@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employees — Manager</title>
+    <link rel="stylesheet" href="manager.css" />
+    <link rel="stylesheet" href="employees.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h2 class="page-title">Employees</h2>
+      <nav class="emp-tab-bar">
+        <button class="emp-tab active" id="tab-employees">Employees</button>
+        <button class="emp-tab" id="tab-pending">
+          Pending
+          <span id="pending-badge" class="emp-pending-badge hidden">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="employees-main">
+      <!-- Employees panel -->
+      <div id="panel-employees">
+        <div class="emp-filter-bar">
+          <button class="emp-filter-btn active" data-role="ALL">All</button>
+          <button class="emp-filter-btn" data-role="WAITER">Waiters</button>
+          <button class="emp-filter-btn" data-role="KITCHEN">Kitchen</button>
+        </div>
+        <div id="employees-grid" class="employees-grid">
+          <p class="loading-text">Loading employees...</p>
+        </div>
+      </div>
+
+      <!-- Pending panel -->
+      <div id="panel-pending" class="hidden">
+        <div id="pending-grid" class="employees-grid">
+          <p class="loading-text">Loading pending registrations...</p>
+        </div>
+      </div>
+    </main>
+
+    <a href="../Admin/Admin.html" class="back-btn">← Back</a>
+    <script src="employees.js"></script>
+  </body>
+</html>

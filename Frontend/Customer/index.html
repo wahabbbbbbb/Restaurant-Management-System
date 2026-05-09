@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Builds the restaurant menu page for the customer view. 
+ Menu data is pulled from the backend and reformatted.-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!--Page title, subject to change.-->
+    <title>The Menu</title>
+
+    <!--External stylesheet for styling.-->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div id="table-modal-overlay" class="table-modal-overlay">
+      <div class="table-modal">
+        <h2 class="table-modal-title">oaxaca</h2>
+        <p class="table-modal-sub">enter your table number to begin</p>
+        <input
+          id="table-id-input"
+          class="table-modal-input"
+          type="number"
+          min="1"
+          placeholder="e.g. 4"
+          autofocus
+        />
+        <p id="table-modal-error" class="table-modal-error hidden">
+          please enter a valid table number
+        </p>
+        <button id="table-modal-confirm" class="table-modal-btn">
+          confirm
+        </button>
+      </div>
+    </div>
+
+    <!-- Displays restaurant name at the center top of the screen, and the table id on the top left.-->
+    <header class="header">
+      <!--Table id.-->
+      <div class="left">
+        <p id="table-id">TABLE ID --</p>
+      </div>
+
+      <!--Restaurant name.-->
+      <h1 class="logo">oaxaca</h1>
+
+      <!--Alignment kind of breaks if this isn't in place, keeping it here. Can fill it with something in the future if needed.-->
+      <div class="right"></div>
+    </header>
+
+    <!--Categories stored in the backend must match up with those used here in the frontend, i.e GlutenFree, Vegetarian, etc..-->
+    <div id="filter-bar" class="filter"></div>
+
+    <main>
+      <!--Menu container, which is populated using data that the app.js file will retrieve from the backend.-->
+      <div id="menu" class="menu">
+        <p>Loading menu...</p>
+      </div>
+    </main>
+
+    <!--Header bar at the bottom of the screen.-->
+
+    <footer class="bottom-bar cart-footer">
+      <button id="call-waiter" class="main-button call-waiter-button">
+        Call Waiter
+      </button>
+
+      <!--Checkout button sends user over to the review order page upon interaction.-->
+      <button id="checkout-button" class="checkout-button">review order</button>
+
+      <!--Displays a cart icon with a small number popup that changes with item count.-->
+      <button id="cart-button" class="cart-button" aria-label="cart button">
+        <img src="resources/cart.png" alt="" class="cart-logo" />
+        <span id="cart-counter" class="cart-counter">0</span>
+      </button>
+    </footer>
+
+    <button
+      id="managerBackBtn"
+      class="back-btn hidden"
+      onclick="
+        sessionStorage.removeItem('fromManager');
+        location.href = '../Admin/Admin.html';
+      "
+    >
+      ← Back to Dashboard
+    </button>
+
+    <!--For dynamic loading of the menu and actual customer interaction.-->
+    <script src="app.js"></script>
+  </body>
+</html>

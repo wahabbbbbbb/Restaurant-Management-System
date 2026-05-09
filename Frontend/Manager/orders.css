@@ -1,0 +1,270 @@
+/* ── Manager Orders Page ─────────────────────────────────────────────────── */
+
+.orders-main {
+  max-width: 1250px;
+  margin: 100px auto 100px;
+  padding: 20px 16px;
+  height: calc(100vh - 190px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* tab bar */
+.orders-tab-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.orders-tab {
+  position: relative;
+  padding: 6px 24px;
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.orders-tab:hover {
+  border-bottom-color: var(--accent);
+}
+
+.orders-tab.active {
+  border-bottom-color: var(--accent);
+}
+
+/* grid */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+/* order card */
+.mgr-order-card {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: orderCardIn 0.2s ease both;
+}
+
+@keyframes orderCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mgr-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mgr-order-id {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mgr-status-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  background: white;
+}
+
+.mgr-status-badge.pending {
+  color: #d97706;
+  border-color: #d97706;
+}
+.mgr-status-badge.confirmed {
+  color: darkolivegreen;
+  border-color: darkolivegreen;
+}
+.mgr-status-badge.acknowledged {
+  color: #2563eb;
+  border-color: #2563eb;
+}
+.mgr-status-badge.prepared {
+  color: #7c3aed;
+  border-color: #7c3aed;
+}
+.mgr-status-badge.delivered {
+  color: #16a34a;
+  border-color: #16a34a;
+}
+.mgr-status-badge.canceled {
+  color: #b00020;
+  border-color: #b00020;
+}
+.mgr-status-badge.closed {
+  color: #555;
+  border-color: #555;
+}
+
+.mgr-order-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  color: #555;
+}
+
+.mgr-order-total {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mgr-order-items {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mgr-order-item-row {
+  display: flex;
+  gap: 6px;
+}
+
+.mgr-order-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.mgr-confirm-btn {
+  flex: 1;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mgr-confirm-btn:hover {
+  opacity: 0.85;
+}
+
+.mgr-deliver-btn {
+  flex: 1;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mgr-deliver-btn:hover {
+  opacity: 0.85;
+}
+
+.mgr-cancel-btn {
+  flex: 1;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: white;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mgr-cancel-btn:hover {
+  background: #fff0f0;
+}
+
+.mgr-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 0;
+  font-family: monospace;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.loading-text {
+  font-family: monospace;
+  color: var(--border);
+  padding: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* toast */
+.mgr-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  min-width: 240px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  border: 2px solid transparent;
+  opacity: 0;
+  transform: translateX(40px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  pointer-events: none;
+}
+
+.mgr-toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+.mgr-toast.success {
+  background: #f0faf0;
+  color: darkolivegreen;
+  border-color: darkolivegreen;
+}
+.mgr-toast.error {
+  background: #fff0f0;
+  color: #b00020;
+  border-color: #b00020;
+}
+
+@media (max-width: 600px) {
+  .orders-grid {
+    grid-template-columns: 1fr;
+  }
+}

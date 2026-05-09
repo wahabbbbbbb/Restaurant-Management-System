@@ -1,0 +1,356 @@
+/* ── Employees Page ──────────────────────────────────────────────────────── */
+
+.employees-main {
+  max-width: 1250px;
+  margin: 100px auto 100px;
+  padding: 20px 16px;
+  height: calc(100vh - 190px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* filter bar */
+.emp-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.emp-filter-btn {
+  padding: 6px 18px;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.emp-filter-btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.emp-filter-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* grid */
+.employees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+/* individual employee card */
+.emp-card {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: empCardIn 0.2s ease both;
+}
+
+@keyframes empCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.emp-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.emp-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.emp-role-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.emp-role-badge.waiter {
+  color: darkolivegreen;
+  border-color: darkolivegreen;
+}
+
+.emp-role-badge.kitchen {
+  color: #d97706;
+  border-color: #d97706;
+}
+
+.emp-role-badge.manager {
+  color: #1e40af;
+  border-color: #1e40af;
+}
+
+/* info rows */
+.emp-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.emp-info-label {
+  color: #555;
+}
+
+.emp-info-value {
+  font-weight: 600;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-all;
+}
+
+/* online indicator */
+.emp-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.emp-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.emp-status-dot.online {
+  background: var(--accent);
+}
+
+.emp-status-dot.offline {
+  background: #aaa;
+}
+
+/* tables assigned section */
+.emp-tables {
+  font-size: 12px;
+  color: #555;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.emp-tables-label {
+  font-weight: 700;
+  color: var(--text);
+  margin-right: 2px;
+}
+
+.emp-table-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.emp-no-tables {
+  font-style: italic;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.loading-text {
+  font-family: monospace;
+  color: var(--border);
+  padding: 12px;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .employees-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tab bar ─────────────────────────────────────────────────────────────── */
+
+.emp-tab-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.emp-tab {
+  position: relative;
+  padding: 6px 24px;
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.emp-tab:hover {
+  border-bottom-color: var(--accent);
+}
+
+.emp-tab.active {
+  border-bottom-color: var(--accent);
+}
+
+.emp-pending-badge {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  background: #b00020;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  min-width: 16px;
+  text-align: center;
+}
+
+.emp-pending-badge.hidden {
+  display: none;
+}
+
+/* ── Pending registration cards ──────────────────────────────────────────── */
+
+.pending-card {
+  background: var(--panel);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: empCardIn 0.2s ease both;
+}
+
+.pending-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pending-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pending-time {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.pending-email-row {
+  font-size: 13px;
+  color: #555;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.pending-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pending-approve-waiter {
+  flex: 1;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pending-approve-waiter:hover {
+  opacity: 0.85;
+}
+
+.pending-approve-kitchen {
+  flex: 1;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: #d97706;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pending-approve-kitchen:hover {
+  opacity: 0.85;
+}
+
+.pending-reject {
+  flex: 1;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: white;
+  color: #b00020;
+  border: 1px solid #b00020;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pending-reject:hover {
+  background: #fff0f0;
+}
+
+.hidden {
+  display: none;
+}
+
+.emp-sales {
+  color: var(--accent);
+  font-weight: 700;
+}

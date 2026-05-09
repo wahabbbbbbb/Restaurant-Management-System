@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waiter Panel</title>
+    <link rel="stylesheet" href="../waiter-base.css" />
+    <link rel="stylesheet" href="./current.css" />
+    <link rel="stylesheet" href="../alerts/alerts.css" />
+    <script src="../alerts/alerts-badge.js" defer></script>
+    <link rel="stylesheet" href="../waiter-tables/waiter-tables.css" />
+    <script src="../waiter-tables/waiter-tables.js" defer></script>
+  </head>
+  <body>
+    <div class="waiter-orders-panel">
+      <header class="page-header">
+        <h2 class="orders-title">Waiters Dashboard</h2>
+        <div class="orders-filter-bar">
+          <button class="orders-filter-btn active" id="filter-all">
+            All Tables
+          </button>
+          <button class="orders-filter-btn" id="filter-mine">My Tables</button>
+        </div>
+      </header>
+
+      <div id="message"></div>
+
+      <div class="orders-grid">
+        <section class="orders-col">
+          <h3 class="col-title">Confirm Orders</h3>
+
+          <div
+            id="confirm-empty"
+            class="order-card"
+            style="display: none; grid-template-columns: 1fr"
+          >
+            <div class="order-main">
+              <div class="order-sub empty-box-text">
+                Pending orders will appear here for confirmation.
+              </div>
+            </div>
+          </div>
+
+          <div id="orders-confirm" class="orders-list"></div>
+        </section>
+
+        <section class="orders-col">
+          <h3 class="col-title">Ready</h3>
+          <div id="orders-ready" class="orders-list"></div>
+        </section>
+
+        <section class="orders-col">
+          <h3 class="col-title">Payments</h3>
+          <div id="orders-payments" class="orders-list">
+            <div class="order-card payment-placeholder">
+              <div class="order-main">
+                <div class="order-sub empty-box-text">
+                  Pay-later orders will appear here.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <button
+      id="previous-toggle"
+      class="previous-toggle"
+      type="button"
+      aria-label="Open previous orders"
+      aria-expanded="false"
+    >
+      <span class="previous-toggle-label">PREVIOUS</span>
+    </button>
+
+    <aside id="previous-panel" class="previous-panel" aria-hidden="true">
+      <div class="previous-panel-header">
+        <h2 class="previous-panel-title">Previous Orders</h2>
+      </div>
+      <div id="previous-orders" class="previous-panel-list"></div>
+    </aside>
+
+    <div id="previous-backdrop" class="previous-backdrop"></div>
+
+    <button
+      id="alerts-toggle"
+      class="alerts-toggle"
+      type="button"
+      aria-label="Open alerts"
+      aria-expanded="false"
+    >
+      <span class="alerts-toggle-label">ALERTS</span>
+      <span id="alert-counter" class="alert-counter">0</span>
+    </button>
+
+    <aside id="alerts-panel" class="alerts-panel" aria-hidden="true">
+      <div class="alerts-panel-header">
+        <h2 class="alerts-panel-title">Alerts</h2>
+      </div>
+
+      <div class="alerts-panel-body">
+        <section class="alerts-panel-section">
+          <h3 class="alerts-section-title">My Table Alerts</h3>
+          <div id="alerts-mine" class="alerts-panel-list"></div>
+        </section>
+
+        <section class="alerts-panel-section">
+          <h3 class="alerts-section-title">Shared Alerts</h3>
+          <div id="alerts-shared" class="alerts-panel-list"></div>
+        </section>
+      </div>
+    </aside>
+
+    <div id="alerts-backdrop" class="alerts-backdrop"></div>
+
+    <div
+      id="current-modal-overlay"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <div id="current-modal-title" class="modal-title">Order</div>
+          <div class="modal-header-actions">
+            <button id="current-modal-edit" class="modal-edit" type="button">
+              Edit
+            </button>
+            <button id="current-modal-close" class="modal-close" type="button">
+              Close
+            </button>
+          </div>
+        </div>
+
+        <div id="current-modal-items" class="modal-items"></div>
+
+        <div class="modal-footer">
+          <div class="modal-total-row">
+            <span>Total</span>
+            <strong id="current-modal-total">£0.00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="edit-overlay" class="edit-overlay">
+      <div class="edit-modal">
+        <div class="edit-header">
+          <div id="edit-title" class="modal-title">Edit Order</div>
+          <button id="edit-close" class="modal-close">Close</button>
+        </div>
+        <div id="edit-menu" class="edit-menu"></div>
+        <div class="edit-footer">
+          <strong>Total: <span id="edit-total">£0.00</span></strong>
+        </div>
+      </div>
+    </div>
+
+    <a href="../index/index.html" class="back-btn">← Back</a>
+
+    <script src="./current.js"></script>
+  </body>
+</html>

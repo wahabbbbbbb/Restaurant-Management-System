@@ -1,0 +1,5 @@
+const CONFIG = {
+  BACKEND_URL: "http://localhost:8080",
+  STRIPE_PUBLIC_KEY:
+    "pk_test_51TBihD5lBAfeqdd4VQoNsC7ZcuTDK4Nt8sJz6jQyP1A8JqGVDt3TiN9VNtx9FWiLaOuVHGa81BO4t88QQWc3mQkp00I9H4KfSS",
+};

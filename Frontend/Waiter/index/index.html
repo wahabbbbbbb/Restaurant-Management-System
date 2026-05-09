@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Waiter's UI</title>
+    <link rel="stylesheet" href="../waiter-base.css" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div class="cream-container">
+        <button class="logout-btn" id="logout-btn">Log Out</button>
+
+        <header class="header">
+          <img src="../assets/Oaxaca logo.png" alt="Oaxaca Logo" class="logo" />
+          <h1>Waiter</h1>
+        </header>
+
+        <main class="main">
+          <div class="button-container">
+            <button
+              class="role-btn"
+              data-href="../update-menu/update-menu.html"
+            >
+              Update Menu
+            </button>
+
+            <button class="role-btn" data-href="../current/current.html">
+              Orders
+            </button>
+          </div>
+        </main>
+
+        <button
+          id="managerBackBtn"
+          class="back-btn hidden"
+          onclick="
+            sessionStorage.removeItem('fromManager');
+            location.href = '../../Admin/Admin.html';
+          "
+        >
+          ← Back to Dashboard
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("from") === "manager") {
+        sessionStorage.setItem("fromManager", "true");
+      }
+
+      if (sessionStorage.getItem("fromManager") === "true") {
+        document.getElementById("managerBackBtn").classList.remove("hidden");
+      }
+
+      document.querySelectorAll(".role-btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          const href = this.getAttribute("data-href");
+          if (!href) return;
+          if (e.ctrlKey || e.metaKey) {
+            window.open(href, "_blank");
+          } else {
+            location.href = href;
+          }
+        });
+      });
+
+      // Logout — call backend to mark waiter as offline before redirecting
+      document
+        .getElementById("logout-btn")
+        .addEventListener("click", async () => {
+          const email = sessionStorage.getItem("email");
+          if (email) {
+            try {
+              await fetch("http://localhost:8080/api/users/logout", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+              });
+            } catch (err) {
+              console.error("Logout request failed:", err);
+            }
+          }
+          sessionStorage.removeItem("fromManager");
+          sessionStorage.removeItem("email");
+          sessionStorage.removeItem("userId");
+          sessionStorage.removeItem("firstName");
+          sessionStorage.removeItem("lastName");
+          location.href = "../../Login-and-Registration/index.html";
+        });
+    </script>
+  </body>
+</html>

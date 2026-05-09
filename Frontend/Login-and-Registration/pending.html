@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Oaxaca - Awaiting Approval</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .pending-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        gap: 20px;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .pending-icon {
+        font-size: 56px;
+        animation: pulse 2s infinite;
+      }
+
+      .pending-icon.rejected {
+        animation: none;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      .pending-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: darkolivegreen;
+        font-family: monospace;
+        margin: 0;
+      }
+
+      .pending-title.rejected {
+        color: #b00020;
+      }
+
+      .pending-sub {
+        font-size: 14px;
+        color: #555;
+        font-family: monospace;
+        max-width: 340px;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .pending-dots {
+        font-size: 28px;
+        color: darkolivegreen;
+        letter-spacing: 6px;
+        animation: dots 1.5s infinite;
+      }
+
+      .pending-dots.hidden {
+        display: none;
+      }
+
+      @keyframes dots {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .pending-email {
+        font-family: monospace;
+        font-size: 13px;
+        color: #888;
+        background: #f0f0e0;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid darkgrey;
+      }
+
+      .pending-countdown {
+        font-family: monospace;
+        font-size: 13px;
+        color: #aaa;
+        margin: 0;
+      }
+
+      .pending-countdown.hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="index.html" class="title-link">
+        <div class="title-container">
+          <img src="Assets/Oaxaca logo.png" alt="Oaxaca Logo" class="logo" />
+          <h1 class="title">Oaxaca</h1>
+        </div>
+      </a>
+
+      <div class="pending-container">
+        <div class="pending-icon" id="pending-icon">⏳</div>
+        <h2 class="pending-title" id="pending-title">Awaiting Approval</h2>
+        <p class="pending-sub" id="pending-sub">
+          Your registration has been submitted. A manager will review and assign
+          your role shortly.
+        </p>
+        <div class="pending-email" id="pending-email-display"></div>
+        <div class="pending-dots" id="pending-dots">• • •</div>
+        <p
+          class="pending-sub"
+          id="pending-hint"
+          style="font-size: 12px; color: #aaa"
+        >
+          This page will automatically redirect you once approved.
+        </p>
+        <p class="pending-countdown hidden" id="pending-countdown"></p>
+      </div>
+    </div>
+
+    <script>
+      const API_URL = "http://localhost:8080/api/users";
+      const email = sessionStorage.getItem("pendingEmail");
+
+      if (!email) {
+        window.location.href = "Registration.html";
+      } else {
+        document.getElementById("pending-email-display").textContent = email;
+      }
+
+      function showRejected() {
+        clearInterval(pollInterval);
+
+        document.getElementById("pending-icon").textContent = "✗";
+        document.getElementById("pending-icon").classList.add("rejected");
+        document.getElementById("pending-title").textContent =
+          "Registration Rejected";
+        document.getElementById("pending-title").classList.add("rejected");
+        document.getElementById("pending-sub").textContent =
+          "Your registration request has been declined by the manager. Please contact your manager for more information.";
+        document.getElementById("pending-dots").classList.add("hidden");
+        document.getElementById("pending-hint").classList.add("hidden");
+
+        const countdownEl = document.getElementById("pending-countdown");
+        countdownEl.classList.remove("hidden");
+
+        let seconds = 5;
+        countdownEl.textContent = `Redirecting in ${seconds}s...`;
+
+        const countdownTimer = setInterval(() => {
+          seconds -= 1;
+          if (seconds <= 0) {
+            clearInterval(countdownTimer);
+            sessionStorage.removeItem("pendingEmail");
+            window.location.href = "index.html";
+          } else {
+            countdownEl.textContent = `Redirecting in ${seconds}s...`;
+          }
+        }, 1000);
+      }
+
+      // Poll every 4 seconds to check status
+      const pollInterval = setInterval(async () => {
+        try {
+          const res = await fetch(
+            `${API_URL}/status/${encodeURIComponent(email)}`,
+          );
+          const data = await res.json();
+
+          if (data.status === "APPROVED") {
+            clearInterval(pollInterval);
+            sessionStorage.removeItem("pendingEmail");
+            window.location.href = "Login.html";
+          } else if (data.status === "NOT_FOUND") {
+            showRejected();
+          }
+        } catch (err) {
+          console.error("Polling error:", err);
+        }
+      }, 4000);
+    </script>
+  </body>
+</html>

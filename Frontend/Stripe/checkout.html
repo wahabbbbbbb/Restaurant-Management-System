@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Accept a payment</title>
+    <meta name="description" content="Strip Payment - Development Mode" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+          default-src 'self';
+          script-src 'self' https://checkout.stripe.com https://js.stripe.com https://connect-js.stripe.com;
+          style-src 'self' 'unsafe-inline' https: sha256-0hAheEzaMe6uXIKV4EehS9pu1am1lj/KnnzrOYqckXk=;
+          frame-src 'self' https://checkout.stripe.com https://js.stripe.com https://hooks.stripe.com https://connect-js.stripe.com https://*.js.stripe.com;
+          connect-src 'self' https://api.stripe.com https://m.stripe.network https://q.stripe.com https://hooks.stripe.com https://checkout.stripe.com http://localhost:8080 https://localhost:8080;
+          img-src 'self' data: https: https://*.stripe.com;
+          media-src 'self' data: https:;
+        "
+    />
+
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="/Frontend/config.js"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://js.stripe.com/clover/stripe.js"></script>
+    <script src="checkout.js" defer></script>
+  </head>
+  <body>
+    <!-- Display a payment form -->
+    <div id="checkout">
+      <!-- Checkout will insert the payment form here -->
+    </div>
+  </body>
+</html>

@@ -1,0 +1,209 @@
+:root {
+  --drawer-width: 40vw;
+}
+
+/* ── Waiter Tables Drawer ───────────────────────────────────────────────── */
+
+.drawer-toggle {
+  position: fixed;
+  left: 0;
+  top: 36%;
+  transform: translateY(-50%);
+  z-index: 3800;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  padding: 18px 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition:
+    left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease,
+    padding 0.2s ease,
+    filter 0.2s ease;
+}
+
+.drawer-toggle:hover {
+  opacity: 0.85;
+  padding: 18px 12px;
+}
+
+body.drawer-open .drawer-toggle {
+  left: var(--drawer-width);
+}
+
+body.previous-open .drawer-toggle {
+  display: none;
+}
+
+body.alerts-open .drawer-toggle {
+  opacity: 0.45;
+  pointer-events: none;
+  filter: grayscale(0.15);
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 3600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--drawer-width);
+  height: 100vh;
+  z-index: 3700;
+  background: var(--bg);
+  border-right: 3px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 24px 20px 16px;
+  border-bottom: 2px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.drawer-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+
+.drawer-email {
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+}
+
+.drawer-close {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.drawer-close:hover {
+  background: var(--panel);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin: 0 0 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.drawer-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-table-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 14px;
+}
+
+.drawer-table-num {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.drawer-table-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.drawer-table-status.has-order {
+  color: #e57373;
+  border-color: #e57373;
+}
+
+.drawer-table-status.no-order {
+  color: #888;
+  border-color: #bbb;
+}
+
+.drawer-empty {
+  font-size: 13px;
+  color: #999;
+  font-style: italic;
+}
+
+.drawer-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.drawer-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.drawer-pill.online {
+  color: var(--accent);
+  border-color: var(--accent);
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Item Details</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="left">
+        <p id="table-id">TABLE ID</p>
+      </div>
+
+      <h1 class="logo">oaxaca</h1>
+      <div class="right"></div>
+    </header>
+
+    <main class="item-container">
+      <img id="item-image" class="item-image" />
+      <h2 id="item-name"></h2>
+      <p id="item-calorie"></p>
+      <p id="item-price"></p>
+
+      <h3>Additional Information</h3>
+      <ul id="tag-list"></ul>
+
+      <h3>Special Requests</h3>
+      <textarea
+        id="request"
+        class="request-box"
+        placeholder="E.g. no onions, sauce on the side, medium rare."
+      ></textarea>
+
+      <button id="request-button" class="main-button">Add to order</button>
+    </main>
+
+    <footer class="bottom-bar">
+      <button onclick="history.back()" class="main-button back-button">
+        Back to menu
+      </button>
+      <button id="checkout-button" class="checkout-button">review order</button>
+      <button id="cart-button" class="cart-button" aria-label="cart button">
+        <img src="resources/cart.png" alt="" class="cart-logo" />
+        <span id="cart-counter" class="cart-counter">0</span>
+      </button>
+    </footer>
+
+    <script src="details.js"></script>
+  </body>
+</html>

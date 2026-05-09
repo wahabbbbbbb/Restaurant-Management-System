@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kitchen Dashboard</title>
+    <link rel="stylesheet" href="Kitchen.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h2 class="orders-title">Kitchen Dashboard</h2>
+    </header>
+
+    <div class="kitchen-wrapper">
+      <div class="kitchen-panel">
+        <div id="message" class="message"></div>
+
+        <div class="kitchen-columns">
+          <section class="kitchen-section incoming-section">
+            <h2 class="section-title">Incoming Orders</h2>
+            <div id="pending-orders" class="orders-grid incoming-grid"></div>
+          </section>
+
+          <section class="kitchen-section preparing-section">
+            <h2 class="section-title">Preparing Orders</h2>
+            <div id="preparing-orders" class="orders-grid preparing-grid"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <button
+      id="previous-toggle"
+      class="previous-toggle"
+      type="button"
+      aria-label="Open previous orders"
+      aria-expanded="false"
+    >
+      <span class="previous-toggle-label">PREVIOUS</span>
+    </button>
+
+    <aside id="previous-panel" class="previous-panel" aria-hidden="true">
+      <div class="previous-panel-header">
+        <h2 class="previous-panel-title">Previous Orders</h2>
+      </div>
+      <div id="previous-orders" class="previous-panel-list"></div>
+    </aside>
+
+    <div id="previous-backdrop" class="previous-backdrop"></div>
+
+    <div
+      id="kitchen-modal-overlay"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <div id="kitchen-modal-title" class="modal-title">Order</div>
+          <button id="kitchen-modal-close" class="modal-close" type="button">
+            Close
+          </button>
+        </div>
+
+        <div id="kitchen-modal-items" class="modal-items"></div>
+
+        <div class="modal-footer">
+          <div class="modal-total-row">
+            <span>Total</span>
+            <strong id="kitchen-modal-total">£0.00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button
+      id="managerBackBtn"
+      class="back-btn hidden"
+      onclick="location.href = '../Admin/Admin.html'"
+    >
+      ← Back to Dashboard
+    </button>
+
+    <script src="Kitchen.js"></script>
+  </body>
+</html>

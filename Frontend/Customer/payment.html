@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Payment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="left">
+        <p id="table-id">TABLE ID 01</p>
+      </div>
+      <h1 class="logo">oaxaca</h1>
+      <div class="right"></div>
+    </header>
+
+    <main class="payment-page">
+      <h2 class="payment-title">Choose payment method</h2>
+
+      <div class="payment-button">
+        <button id="pay-card" class="main-button payment-button">
+          Pay with Stripe
+        </button>
+        <button id="pay-manual" class="main-button payment-button">
+          Pay later
+        </button>
+      </div>
+
+      <div id="card-details" class="card-details" style="display: none">
+        <p>Enter card details:</p>
+
+        <input
+          id="card-number"
+          type="text"
+          placeholder="1234 5678 9012 3456"
+          maxlength="19"
+        />
+
+        <input id="card-cvv" type="text" placeholder="1234" maxlength="4" />
+
+        <button id="confirm-card" class="main-button pay-button">Pay</button>
+      </div>
+
+      <p id="thank-you" style="display: none"></p>
+    </main>
+    <script src="payment.js"></script>
+  </body>
+</html>

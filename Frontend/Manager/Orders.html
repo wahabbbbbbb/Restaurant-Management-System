@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders — Manager</title>
+    <link rel="stylesheet" href="manager.css" />
+    <link rel="stylesheet" href="orders.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h2 class="page-title">Orders</h2>
+      <nav class="orders-tab-bar">
+        <button class="orders-tab active" id="tab-active">Active</button>
+        <button class="orders-tab" id="tab-previous">Previous</button>
+      </nav>
+    </header>
+
+    <main class="orders-main">
+      <div id="panel-active">
+        <div id="active-grid" class="orders-grid">
+          <p class="loading-text">Loading orders...</p>
+        </div>
+      </div>
+
+      <div id="panel-previous" class="hidden">
+        <div id="previous-grid" class="orders-grid">
+          <p class="loading-text">Loading orders...</p>
+        </div>
+      </div>
+    </main>
+
+    <a href="../Admin/Admin.html" class="back-btn">← Back</a>
+    <script src="orders.js"></script>
+  </body>
+</html>

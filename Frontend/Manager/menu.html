@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu — Manager</title>
+    <link rel="stylesheet" href="manager.css" />
+    <link rel="stylesheet" href="menu.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h2 class="page-title">Menu</h2>
+    </header>
+
+    <main class="menu-main">
+      <!-- Toolbar -->
+      <div class="menu-toolbar">
+        <input
+          type="text"
+          id="menu-search"
+          class="menu-search"
+          placeholder="Search items..."
+        />
+        <button id="add-item-btn" class="menu-add-btn">+ Add Item</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="menu-grid" class="menu-grid">
+        <p class="loading-text">Loading menu...</p>
+      </div>
+    </main>
+
+    <!-- Edit / Add Modal -->
+    <div id="item-overlay" class="item-overlay hidden">
+      <div class="item-modal">
+        <h3 class="item-modal-title" id="modal-title">Edit Item</h3>
+
+        <div class="item-form">
+          <div class="item-form-row">
+            <label>Name</label>
+            <input type="text" id="field-name" class="item-input" />
+          </div>
+          <div class="item-form-row">
+            <label>Cost Price (£)</label>
+            <input
+              type="number"
+              id="field-cost-price"
+              class="item-input"
+              min="0"
+              step="0.01"
+              value="0.00"
+            />
+          </div>
+          <div class="item-form-row">
+            <label>Price (£)</label>
+            <input
+              type="number"
+              id="field-price"
+              class="item-input"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <div id="margin-advisor" class="margin-advisor hidden">
+            <span id="margin-advisor-text"></span>
+          </div>
+          <div class="item-form-row">
+            <label>Calories</label>
+            <input
+              type="number"
+              id="field-calories"
+              class="item-input"
+              min="0"
+            />
+          </div>
+          <div class="item-form-row">
+            <label>Units in Stock</label>
+            <input type="number" id="field-units" class="item-input" min="0" />
+          </div>
+          <div class="item-form-row">
+            <label>Tags (comma-separated)</label>
+            <input
+              type="text"
+              id="field-tags"
+              class="item-input"
+              placeholder="e.g. Vegan, Gluten Free"
+            />
+          </div>
+          <div class="item-form-row">
+            <label>Image Path</label>
+            <input
+              type="text"
+              id="field-image"
+              class="item-input"
+              placeholder="resources/image.jpg"
+            />
+          </div>
+          <div class="item-form-row">
+            <label>Available</label>
+            <select id="field-available" class="item-input">
+              <option value="true">Yes</option>
+              <option value="false">No</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="modal-error" class="modal-error hidden">
+          Please fill in all required fields.
+        </p>
+
+        <div class="item-modal-actions">
+          <button id="modal-save" class="modal-save-btn">Save</button>
+          <button id="modal-cancel" class="modal-cancel-btn">Cancel</button>
+        </div>
+
+        <div class="item-modal-delete-row" id="modal-delete-row">
+          <button id="modal-delete" class="modal-delete-inline-btn">
+            Delete Item
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div id="delete-overlay" class="item-overlay hidden">
+      <div class="item-modal delete-modal">
+        <h3 class="item-modal-title">Delete Item</h3>
+        <p class="delete-sub">
+          Are you sure you want to delete
+          <strong id="delete-item-name"></strong>? This cannot be undone.
+        </p>
+        <div class="item-modal-actions">
+          <button id="delete-confirm" class="modal-delete-btn">Delete</button>
+          <button id="delete-cancel" class="modal-cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <a href="../Admin/Admin.html" class="back-btn">← Back</a>
+    <script src="menu.js"></script>
+  </body>
+</html>

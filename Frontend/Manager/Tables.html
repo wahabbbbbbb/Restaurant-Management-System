@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tables — Manager</title>
+    <link rel="stylesheet" href="manager.css" />
+    <link rel="stylesheet" href="Tables.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h2 class="page-title">Tables</h2>
+    </header>
+
+    <main class="tables-main">
+      <div id="tables-grid" class="tables-grid">
+        <p class="loading-text">Loading tables...</p>
+      </div>
+    </main>
+
+    <!-- Assign Waiter Modal -->
+    <div id="assign-overlay" class="assign-overlay hidden">
+      <div class="assign-modal">
+        <h3 class="assign-title">Assign Waiter</h3>
+        <p class="assign-sub">Table <span id="assign-table-label"></span></p>
+        <select id="assign-waiter-select" class="assign-input">
+          <option value="">Loading waiters...</option>
+        </select>
+        <p id="assign-error" class="assign-error hidden">
+          Please select a waiter.
+        </p>
+        <div class="assign-actions">
+          <button id="assign-confirm" class="assign-btn-confirm">Assign</button>
+          <button id="assign-cancel" class="assign-btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="order-overlay" class="assign-overlay hidden">
+      <div class="assign-modal order-modal">
+        <h3 class="assign-title">
+          Table <span id="order-table-label"></span> — Orders
+        </h3>
+        <div id="order-list" class="order-list">
+          <p class="loading-text">Loading...</p>
+        </div>
+        <div class="assign-actions">
+          <button id="order-close" class="assign-btn-cancel">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <a href="../Admin/Admin.html" class="back-btn">← Back</a>
+    <script src="Tables.js"></script>
+  </body>
+</html>

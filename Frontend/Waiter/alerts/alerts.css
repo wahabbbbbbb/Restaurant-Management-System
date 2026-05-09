@@ -1,0 +1,33 @@
+/* 2-column layout */
+.alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.alert-counter {
+  display: inline-block;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: red;
+
+  color: white; /* text color */
+  font-weight: bold;
+  font-size: 12px;
+  line-height: 20px;
+
+  border-radius: 10px;
+  border: 1px solid black;
+  text-align: center;
+  vertical-align: middle;
+  margin-left: 6px;
+  transition: transform 0.3s ease; /* for animation */
+}
+
+.alert-counter.pop {
+  transform: scale(1.5);
+}
